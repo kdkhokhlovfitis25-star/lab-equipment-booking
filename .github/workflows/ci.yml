@@ -1,0 +1,77 @@
+# CI for LabKit: code checks and tests on every push to main or develop
+# and on every pull request to main. Any failed step fails the workflow.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  # Manual start from the Actions tab
+  workflow_dispatch:
+
+# The workflow only reads the repository; it needs no secrets.
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  quality:
+    name: Quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 26 with npm cache
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies from package-lock.json
+        run: npm ci
+
+      - name: Run ESLint and jscpd
+        run: npm run quality
+
+  test:
+    name: Tests (Node.js ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      # Finish both versions even if one of them fails
+      fail-fast: false
+      matrix:
+        node-version: [24, 26]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js ${{ matrix.node-version }} with npm cache
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies from package-lock.json
+        run: npm ci
+
+      # Fails if a test fails or coverage drops below 60 % (jest.config.js)
+      - name: Run tests with coverage
+        run: npm run test:coverage
+
+      # Saved even when tests fail, to see what is not covered
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-node-${{ matrix.node-version }}
+          path: coverage/
+          if-no-files-found: warn
+          retention-days: 7
