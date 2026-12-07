@@ -4,7 +4,8 @@ module.exports = {
   testEnvironment: "jsdom",
   roots: ["<rootDir>/tests"],
   collectCoverageFrom: ["src/js/catalog/**/*.js"],
-  coverageReporters: ["text", "text-summary"],
+  // text for the terminal; lcov writes coverage/lcov.info and an HTML report that CI saves as an artifact
+  coverageReporters: ["text", "text-summary", "lcov"],
   coverageThreshold: {
     global: { statements: 60, branches: 60, functions: 60, lines: 60 },
   },
