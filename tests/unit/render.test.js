@@ -53,6 +53,14 @@ describe("createCard", () => {
     expect([photo.width, photo.height, photo.alt]).toEqual([160, 120, "Фото: ESP32-DevKitC"]);
   });
 
+  test("should_use_layout_classes_from_catalog_css_when_card_is_created", () => {
+    // Act
+    const card = createCard(repairKit, "");
+
+    // Assert
+    expect([card.className, card.querySelector("img").className, card.lastChild.className]).toEqual(["kit-card", "kit-photo", "kit-body"]);
+  });
+
   test("should_show_status_id_when_status_is_unknown", () => {
     // Arrange
     const kit = { ...repairKit, status: "LOST" };
@@ -87,6 +95,17 @@ describe("renderKits", () => {
 
     // Assert
     expect(list.querySelectorAll("li > .kit-card")).toHaveLength(3);
+  });
+
+  test("should_show_category_name_when_category_is_known", () => {
+    // Arrange
+    const list = document.createElement("ul");
+
+    // Act
+    renderKits(list, [repairKit], { boards: "Налагоджувальні плати" });
+
+    // Assert
+    expect(list.querySelector(".kit-meta").textContent).toBe("Налагоджувальні плати");
   });
 
   test("should_leave_category_empty_when_category_name_is_missing", () => {
