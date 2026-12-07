@@ -55,11 +55,16 @@
    * Returns kits that match all criteria.
    * @param {Array<object>} kits catalog records
    * @param {{query?: string, category?: string, status?: string}} [criteria]
-   *   query searches in the kit name; "all" or an empty value disables a filter
+   *   query searches in the kit name; "all" or an empty value disables a filter;
+   *   missing or null criteria disable all filters
    * @returns {Array<object>}
+   * @throws {TypeError} if kits is not an array
    */
-  function filterKits(kits, criteria = {}) {
-    const prepared = prepareCriteria(criteria);
+  function filterKits(kits, criteria) {
+    if (!Array.isArray(kits)) {
+      throw new TypeError("filterKits: kits must be an array");
+    }
+    const prepared = prepareCriteria(criteria || {});
     return kits.filter((kit) => MATCHERS.every((matches) => matches(kit, prepared)));
   }
 
