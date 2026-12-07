@@ -11,6 +11,15 @@
     return LabKit.data.statuses.find((s) => s.id === statusId) || { id: statusId, label: statusId };
   }
 
+  /**
+   * Turns a status id into a CSS class in kebab-case, like other classes of the page.
+   * @param {string} statusId for example IN_REPAIR
+   * @returns {string} for example status-in-repair
+   */
+  function statusClass(statusId) {
+    return "status-" + statusId.toLowerCase().replace(/_/g, "-");
+  }
+
   function textElement(tag, className, text) {
     const element = document.createElement(tag);
     element.className = className;
@@ -41,7 +50,7 @@
       textElement("h3", "kit-name", kit.name),
       textElement("p", "kit-meta", categoryName),
       textElement("p", "kit-meta", "Інв. № " + kit.inventoryNumber),
-      textElement("span", "status status-" + kit.status.toLowerCase(), statusInfo(kit.status).label)
+      textElement("span", "status " + statusClass(kit.status), statusInfo(kit.status).label)
     );
 
     const card = document.createElement("article");
@@ -66,6 +75,7 @@
   }
 
   LabKit.catalog = LabKit.catalog || {};
+  LabKit.catalog.statusClass = statusClass;
   LabKit.catalog.createCard = createCard;
   LabKit.catalog.renderKits = renderKits;
 })(window.LabKit = window.LabKit || {});
