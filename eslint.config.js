@@ -7,7 +7,6 @@ const browserGlobals = {
   window: "readonly",
   document: "readonly",
   Option: "readonly",
-  getComputedStyle: "readonly",
   console: "readonly",
 };
 
@@ -30,8 +29,8 @@ module.exports = [
     },
   },
   {
-    // Test data and expected values are clearer as literals.
-    files: ["src/tests/**/*.js", "src/js/data/**/*.js"],
+    // Demo data is clearer as literals.
+    files: ["src/js/data/**/*.js"],
     rules: {
       "no-magic-numbers": "off",
     },
