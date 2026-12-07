@@ -1,5 +1,7 @@
 # LabKit
 
+[![CI](https://github.com/kdkhokhlovfitis25-star/lab-equipment-booking/actions/workflows/ci.yml/badge.svg)](https://github.com/kdkhokhlovfitis25-star/lab-equipment-booking/actions/workflows/ci.yml)
+
 LabKit – вебзастосунок для обліку та бронювання лабораторного обладнання кафедри. Студенти бачать, які комплекти вільні, і бронюють їх на потрібний час, а лаборант видає й приймає обладнання за QR-кодом. Проєкт розробляється як наскрізний навчальний.
 
 ## Структура репозиторію
@@ -9,6 +11,7 @@ LabKit – вебзастосунок для обліку та бронюван�
 - `src/` – вихідний код вебзастосунку: головна сторінка, каталог обладнання (`catalog.html`), скрипти й стилі;
 - `tests/` – автоматичні тести Jest: `unit/` – модульні, `integration/` – сторінка каталогу разом з усіма скриптами, `helpers/` – завантаження скриптів у тести;
 - `.github/ISSUE_TEMPLATE/` – шаблон Issue для User Stories;
+- `.github/workflows/ci.yml` – конвеєр безперервної інтеграції GitHub Actions;
 - `.gitignore` – файли, які Git не відстежує;
 - `.bpmnlintrc` – налаштування валідатора BPMN-діаграм bpmnlint;
 - `eslint.config.js`, `jest.config.js`, `package.json` – налаштування перевірок якості коду (ESLint, jscpd) і тестів (Jest).
@@ -89,10 +92,19 @@ npm run duplication  # дублювання коду, jscpd
 npm run quality      # обидві перевірки
 ```
 
+## Безперервна інтеграція
+
+GitHub Actions запускає `.github/workflows/ci.yml` після кожного push у `main` або `develop` і для кожного Pull Request до `main`; запустити вручну можна на вкладці Actions. Workflow має два завдання:
+
+- `Quality checks` – `npm run quality` (ESLint і jscpd) на Node.js 26;
+- `Tests` – `npm run test:coverage` на Node.js 24 і 26; звіт про покриття зберігається як артефакт `coverage-node-<версія>` на 7 днів.
+
+Значок на початку README показує результат останнього запуску в гілці `main`.
+
 ## Правила розробки
 
 - Робота ведеться за GitHub Flow: кожна User Story розробляється в окремій гілці від `main` і потрапляє в `main` через Pull Request після review.
 - Назви гілок: `feature/us-<номер>-<коротка-назва>`, `bugfix/<опис>`, `docs/<опис>`, `refactor/<опис>`.
 - Повідомлення комітів за Conventional Commits: `тип(область): короткий опис`, наприклад `feat(catalog): add search and filter functions`.
-- Перед створенням Pull Request запускаються `npm run quality` і `npm test`: перевірки й тести мають пройти без помилок.
+- Перед створенням Pull Request запускаються `npm run quality` і `npm test`: перевірки й тести мають пройти без помилок. Pull Request зливається лише після успішного CI.
 - Pull Request містить розділи «Що зроблено», «Навіщо», «Зміни», «Як перевірити», «Пов’язані Issues» і закриває Issue ключовим словом `Closes #<номер>`. Злиття – через Squash and merge.
