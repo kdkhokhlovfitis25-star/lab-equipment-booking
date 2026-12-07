@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Тести каталогу – LabKit</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalog.css">
   <style>
     .test-list { padding-left: 0; list-style: none; }
     .test-list li { padding: 4px 0; border-bottom: 1px solid var(--line); }
     .pass::before { content: "✓ "; color: #116329; font-weight: 700; }
     .fail::before { content: "✗ "; color: #a40e26; font-weight: 700; }
     .fail { color: #a40e26; }
+    .offscreen { position: absolute; left: -9999px; }
   </style>
 </head>
 <body>
@@ -24,6 +26,7 @@
 
   <script src="../js/data/kits.js"></script>
   <script src="../js/catalog/filter.js"></script>
+  <script src="../js/catalog/render.js"></script>
   <script src="catalog.test.js"></script>
 </body>
 </html>

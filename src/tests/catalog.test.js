@@ -4,6 +4,7 @@
 
   const { kits } = LabKit.data;
   const { normalizeText, filterKits, countByStatus } = LabKit.catalog;
+  const { matchesQuery, matchesCategory, matchesStatus, statusClass, createCard } = LabKit.catalog;
   const results = [];
 
   function test(name, fn) {
@@ -70,6 +71,66 @@
     const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
     assertEqual(total, kits.length);
     assertEqual(counts.AVAILABLE, 13);
+  });
+
+  // Tests added during refactoring (LR 7): each extracted function is checked on its own.
+  const sampleKit = { name: "STM32 Nucleo-F401RE", categoryId: "boards", status: "AVAILABLE" };
+
+  test("matchesQuery: порожній запит підходить будь-якому комплекту, інакше шукає в назві", () => {
+    const results = ["", "nucleo", "arduino"].map((query) => matchesQuery(sampleKit, { query }));
+    assertEqual(results, [true, true, false]);
+  });
+
+  test("matchesCategory: «all» підходить будь-якій категорії, інакше потрібен збіг", () => {
+    const results = ["all", "boards", "scopes"].map((category) => matchesCategory(sampleKit, { category }));
+    assertEqual(results, [true, true, false]);
+  });
+
+  test("matchesStatus: «all» підходить будь-якому статусу, інакше потрібен збіг", () => {
+    const results = ["all", "AVAILABLE", "BOOKED"].map((status) => matchesStatus(sampleKit, { status }));
+    assertEqual(results, [true, true, false]);
+  });
+
+  test("порожні значення списків на сторінці діють як «усі»", () => {
+    const fromPage = filterKits(kits, { query: "STM32", category: "", status: "" });
+    const withAll = filterKits(kits, { query: "STM32", category: "all", status: "all" });
+    assertEqual(ids(fromPage), ids(withAll));
+    assertEqual(filterKits(kits, { query: "", category: "", status: "" }).length, kits.length);
+  });
+
+  test("statusClass перетворює ідентифікатор статусу на клас у kebab-case", () => {
+    assertEqual(["AVAILABLE", "IN_REPAIR"].map(statusClass), ["status-available", "status-in-repair"]);
+  });
+
+  test("createCard будує картку з фото 160 × 120 і бейджем статусу", () => {
+    const kit = kits.find((k) => k.inventoryNumber === "LK-0006");
+    const card = createCard(kit, "Налагоджувальні плати");
+    const photo = card.querySelector("img");
+    const badge = card.querySelector(".status");
+    assertEqual([photo.width, photo.height, photo.alt], [160, 120, "Фото: " + kit.name]);
+    assertEqual([badge.className, badge.textContent], ["status status-in-repair", "У ремонті"]);
+  });
+
+  test("renderKits замінює вміст списку картками знайдених комплектів", () => {
+    const listElement = document.createElement("ul");
+    listElement.append(document.createElement("li"));
+    LabKit.catalog.renderKits(listElement, kits.slice(0, 3), { boards: "Налагоджувальні плати" });
+    assertEqual(listElement.children.length, 3);
+    assertEqual(listElement.querySelectorAll("li > .kit-card").length, 3);
+  });
+
+  test("кожен статус має в catalog.css власний колір бейджа", () => {
+    const box = document.createElement("div");
+    box.className = "offscreen";
+    document.body.append(box);
+    const colors = LabKit.data.statuses.map((s) => {
+      const card = createCard({ ...kits[0], status: s.id }, "");
+      box.append(card);
+      return getComputedStyle(card.querySelector(".status")).backgroundColor;
+    });
+    box.remove();
+    assertEqual(new Set(colors).size, LabKit.data.statuses.length);
+    assertEqual(colors.includes("rgba(0, 0, 0, 0)"), false);
   });
 
   const list = document.getElementById("tests");
