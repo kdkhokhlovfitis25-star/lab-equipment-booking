@@ -23,12 +23,26 @@ function setFilters(query, categoryIndex, statusIndex) {
 
 const cardNames = () => [...document.querySelectorAll("#kit-list .kit-name")].map((h) => h.textContent);
 
-beforeAll(openCatalogPage);
+// The state right after opening is saved before beforeEach changes the filters:
+// otherwise a missing first render would go unnoticed (found by mutation testing).
+let opened;
+beforeAll(() => {
+  openCatalogPage();
+  opened = { count: byId("result-count").textContent, cards: cardNames().length };
+});
 beforeEach(() => setFilters("", 0, 0));
 
 describe("catalog page", () => {
   test("should_show_24_of_24_kits_when_page_opens", () => {
-    expect(byId("result-count").textContent).toBe("Знайдено комплектів: 24 з 24");
+    expect(opened).toEqual({ count: "Знайдено комплектів: 24 з 24", cards: 24 });
+  });
+
+  test("should_show_category_name_on_card_when_page_opens", () => {
+    expect(document.querySelector("#kit-list .kit-meta").textContent).toBe("Налагоджувальні плати");
+  });
+
+  test("should_label_filter_options_with_names_when_page_opens", () => {
+    expect([byId("category").options[1].text, byId("status").options[1].text]).toEqual(["Налагоджувальні плати", "Вільний"]);
   });
 
   test("should_show_summary_by_status_when_page_opens", () => {
