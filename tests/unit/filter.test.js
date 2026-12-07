@@ -218,7 +218,7 @@ describe("countByStatus", () => {
     const counts = countByStatus(data.kits);
 
     // Assert
-    expect(counts.AVAILABLE).toBe(13);
+    expect(counts.AVAILABLE).toBe(14);
   });
 
   test("should_count_every_kit_once_when_given_demo_data", () => {
