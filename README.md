@@ -108,3 +108,5 @@ GitHub Actions запускає `.github/workflows/ci.yml` після кожно
 - Повідомлення комітів за Conventional Commits: `тип(область): короткий опис`, наприклад `feat(catalog): add search and filter functions`.
 - Перед створенням Pull Request запускаються `npm run quality` і `npm test`: перевірки й тести мають пройти без помилок. Pull Request зливається лише після успішного CI.
 - Pull Request містить розділи «Що зроблено», «Навіщо», «Зміни», «Як перевірити», «Пов’язані Issues» і закриває Issue ключовим словом `Closes #<номер>`. Злиття – через Squash and merge.
+
+CI перевіряє кожен Pull Request до main.
