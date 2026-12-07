@@ -4,6 +4,16 @@
 
   const { data, catalog } = LabKit;
 
+  /**
+   * Adds options to a select after its first "all" option.
+   * @param {HTMLSelectElement} select
+   * @param {Array<object>} items
+   * @param {function(object): string} labelOf text of the option
+   */
+  function fillSelect(select, items, labelOf) {
+    items.forEach((item) => select.add(new Option(labelOf(item), item.id)));
+  }
+
   function summaryText(kits) {
     const counts = catalog.countByStatus(kits);
     return data.statuses.map((s) => s.summary + ": " + (counts[s.id] || 0)).join(" · ");
@@ -18,27 +28,10 @@
     const count = document.getElementById("result-count");
     const empty = document.getElementById("empty-state");
 
-    const categoryNames = {};
-    data.categories.forEach((c) => {
-      categoryNames[c.id] = c.name;
-    });
+    const categoryNames = Object.fromEntries(data.categories.map((c) => [c.id, c.name]));
 
-    // Fill category select
-    data.categories.forEach((c) => {
-      const option = document.createElement("option");
-      option.value = c.id;
-      option.textContent = c.name;
-      category.appendChild(option);
-    });
-
-    // Fill status select
-    data.statuses.forEach((s) => {
-      const option = document.createElement("option");
-      option.value = s.id;
-      option.textContent = s.label;
-      status.appendChild(option);
-    });
-
+    fillSelect(category, data.categories, (c) => c.name);
+    fillSelect(status, data.statuses, (s) => s.label);
     document.getElementById("summary").textContent = summaryText(data.kits);
 
     function apply() {
