@@ -42,6 +42,17 @@ describe("filterKits", () => {
     expect(found).toHaveLength(kits.length);
   });
 
+  test("should_return_all_kits_when_query_has_only_spaces", () => {
+    // TC-003, case suggested by Claude (TC-05). Arrange
+    const criteria = { query: "     " };
+
+    // Act
+    const found = filterKits(data.kits, criteria);
+
+    // Assert
+    expect(found).toHaveLength(data.kits.length);
+  });
+
   test("should_treat_empty_select_values_as_all_when_page_sends_empty_strings", () => {
     // TC-003. Arrange
     const fromPage = { query: "STM32", category: "", status: "" };
