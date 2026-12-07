@@ -4,10 +4,12 @@ LabKit – вебзастосунок для обліку та бронюван�
 
 ## Структура репозиторію
 
-- `docs/` – проєктна документація: бриф, проєктне бачення, специфікація v0.1, склад команди, специфікація вимог `SRS.docx` (v1.0), план проєкту `project_plan.docx`;
+- `docs/` – проєктна документація: бриф, проєктне бачення, специфікація v0.1, склад команди, специфікація вимог `SRS.docx` (v1.1), план проєкту `project_plan.docx`;
+- `docs/diagrams/` – модель процесу в BPMN 2.0 (`.bpmn`) та її зображення (`.svg`, `.png`);
 - `src/` – вихідний код вебзастосунку: головна сторінка, скрипти й стилі;
 - `.github/ISSUE_TEMPLATE/` – шаблон Issue для User Stories;
-- `.gitignore` – файли, які Git не відстежує.
+- `.gitignore` – файли, які Git не відстежує;
+- `.bpmnlintrc` – налаштування валідатора BPMN-діаграм bpmnlint.
 
 ## Планування
 
@@ -16,6 +18,16 @@ LabKit – вебзастосунок для обліку та бронюван�
 ## Вимоги
 
 User Stories ведуться в розділі Issues з мітками `user-story` і `priority: high / medium / low`. Зв’язок історій із функціональними вимогами наведено в таблиці трасованості в `docs/SRS.docx`.
+
+## Моделі процесів
+
+Ключовий процес системи – бронювання, видача та повернення лабораторного обладнання – описано BPMN-діаграмою.
+
+![BPMN-діаграма процесу бронювання, видачі та повернення обладнання](docs/diagrams/booking-process.svg)
+
+- Вихідний файл моделі: [`docs/diagrams/booking-process.bpmn`](docs/diagrams/booking-process.bpmn) (відкривається на [demo.bpmn.io](https://demo.bpmn.io) або в Camunda Desktop Modeler).
+- Зображення: [SVG](docs/diagrams/booking-process.svg), [PNG](docs/diagrams/booking-process.png).
+- Перевірка моделі: `npx bpmnlint docs/diagrams/booking-process.bpmn`.
 
 ## Технології
 
