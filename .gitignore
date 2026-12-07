@@ -1,0 +1,55 @@
+# Based on the Node template from github/gitignore, shortened and extended for this project
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage and test reports
+coverage
+.nyc_output
+
+# Dependencies
+node_modules/
+jspm_packages/
+
+# Caches
+.npm
+.eslintcache
+.cache
+
+# Build output
+dist
+build
+
+# Environment variables (passwords, keys, SMTP settings)
+.env
+.env.*
+!.env.example
+
+# SQLite database files
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Temporary Word files
+~$*.docx

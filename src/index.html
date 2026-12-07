@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabKit – облік і бронювання лабораторного обладнання</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="logo">LabKit</p>
+      <p class="tagline">Облік і бронювання лабораторного обладнання кафедри</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="about-title">
+      <h1 id="about-title">Про проєкт</h1>
+      <p>
+        Застосунок показує, які комплекти обладнання вільні, дозволяє забронювати їх на потрібний час
+        і фіксує видачу та повернення за QR-кодом. Модулі першої версії з’являтимуться поступово, у наступних спринтах.
+      </p>
+    </section>
+
+    <section aria-labelledby="modules-title">
+      <h2 id="modules-title">Модулі першої версії</h2>
+      <ul class="modules" id="modules"></ul>
+    </section>
+
+    <section aria-labelledby="docs-title">
+      <h2 id="docs-title">Документація</h2>
+      <p>Бриф, проєктне бачення, специфікація вимог, план проєкту та діаграми зберігаються в теці <code>docs/</code>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>LabKit, навчальний проєкт · <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
