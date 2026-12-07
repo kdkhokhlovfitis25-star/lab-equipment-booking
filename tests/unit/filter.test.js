@@ -121,6 +121,28 @@ describe("filterKits", () => {
   });
 });
 
+describe("filterKits: invalid arguments", () => {
+  // Written before the code (TDD): both tests failed until filterKits checked its arguments.
+  test("should_return_all_kits_when_criteria_is_null", () => {
+    // TC-007. Arrange
+    const criteria = null;
+
+    // Act
+    const found = filterKits(data.kits, criteria);
+
+    // Assert
+    expect(found).toHaveLength(data.kits.length);
+  });
+
+  test("should_throw_TypeError_with_message_when_kits_is_not_an_array", () => {
+    // TC-008. Arrange
+    const kits = null;
+
+    // Act and Assert
+    expect(() => filterKits(kits, {})).toThrow(new TypeError("filterKits: kits must be an array"));
+  });
+});
+
 describe("normalizeText", () => {
   test("should_collapse_spaces_and_lowercase_when_text_has_extra_spaces", () => {
     // Arrange
