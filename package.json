@@ -4,13 +4,17 @@
   "private": true,
   "description": "LabKit – облік і бронювання лабораторного обладнання кафедри",
   "scripts": {
-    "lint": "eslint src",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src tests",
     "duplication": "jscpd src/js --threshold 5",
     "quality": "npm run lint && npm run duplication"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "jscpd": "^5.4.3"
   }
 }

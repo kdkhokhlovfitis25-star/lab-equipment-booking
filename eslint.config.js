@@ -36,4 +36,29 @@ module.exports = [
       "no-magic-numbers": "off",
     },
   },
+  {
+    // Jest tests run in Node.js with an emulated browser window (jsdom).
+    files: ["tests/**/*.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "commonjs",
+      globals: {
+        ...browserGlobals,
+        Event: "readonly",
+        require: "readonly",
+        module: "writable",
+        __dirname: "readonly",
+        describe: "readonly",
+        test: "readonly",
+        expect: "readonly",
+        beforeAll: "readonly",
+        beforeEach: "readonly",
+      },
+    },
+    rules: {
+      // describe blocks group many short tests; expected values are clearer as literals.
+      "max-lines-per-function": "off",
+      "no-magic-numbers": "off",
+    },
+  },
 ];
