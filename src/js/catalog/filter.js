@@ -19,6 +19,35 @@
       .toLowerCase();
   }
 
+  // Each matcher checks one criterion; an empty criterion matches every kit.
+  function matchesQuery(kit, criteria) {
+    return criteria.query === "" || normalizeText(kit.name).includes(criteria.query);
+  }
+
+  function matchesCategory(kit, criteria) {
+    return criteria.category === "all" || kit.categoryId === criteria.category;
+  }
+
+  function matchesStatus(kit, criteria) {
+    return criteria.status === "all" || kit.status === criteria.status;
+  }
+
+  // A new filter is a new matcher in this list: filterKits itself does not change.
+  const MATCHERS = [matchesQuery, matchesCategory, matchesStatus];
+
+  /**
+   * Brings criteria to one form: normalized query, "all" instead of empty values.
+   * @param {{query?: string, category?: string, status?: string}} criteria
+   * @returns {{query: string, category: string, status: string}}
+   */
+  function prepareCriteria(criteria) {
+    return {
+      query: normalizeText(criteria.query),
+      category: criteria.category || "all",
+      status: criteria.status || "all",
+    };
+  }
+
   /**
    * Returns kits that match all criteria.
    * @param {Array<object>} kits catalog records
@@ -27,14 +56,8 @@
    * @returns {Array<object>}
    */
   function filterKits(kits, criteria = {}) {
-    const query = normalizeText(criteria.query);
-    const category = criteria.category || "all";
-    const status = criteria.status || "all";
-
-    return kits.filter((kit) =>
-      (query === "" || normalizeText(kit.name).includes(query)) &&
-      (category === "all" || kit.categoryId === category) &&
-      (status === "all" || kit.status === status));
+    const prepared = prepareCriteria(criteria);
+    return kits.filter((kit) => MATCHERS.every((matches) => matches(kit, prepared)));
   }
 
   /**
@@ -51,6 +74,9 @@
 
   LabKit.catalog = LabKit.catalog || {};
   LabKit.catalog.normalizeText = normalizeText;
+  LabKit.catalog.matchesQuery = matchesQuery;
+  LabKit.catalog.matchesCategory = matchesCategory;
+  LabKit.catalog.matchesStatus = matchesStatus;
   LabKit.catalog.filterKits = filterKits;
   LabKit.catalog.countByStatus = countByStatus;
 })(window.LabKit = window.LabKit || {});
