@@ -1,0 +1,142 @@
+/* Catalog page (US-001) */
+
+.summary {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.empty-state button {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.empty-state button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.result-count {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.empty-state {
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.empty-state button {
+  cursor: pointer;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.kit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.kit-card {
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.kit-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-soft);
+}
+
+.kit-body {
+  padding: 10px 12px 12px;
+}
+
+.kit-name {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.kit-meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-available {
+  background: #dafbe1;
+  color: #116329;
+}
+
+.status-booked {
+  background: #fff8c5;
+  color: #7d4e00;
+}
+
+.status-issued {
+  background: #ddf4ff;
+  color: #0550ae;
+}
+
+.status-in_repair {
+  background: #ffebe9;
+  color: #a40e26;
+}
+
+@media (max-width: 640px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
