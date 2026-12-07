@@ -18,6 +18,16 @@
     return element;
   }
 
+  function createPhoto(kit) {
+    const photo = document.createElement("img");
+    photo.className = "kit-photo";
+    photo.src = kit.photoUrl;
+    photo.alt = "Фото: " + kit.name;
+    photo.width = PHOTO_SIZE.width;
+    photo.height = PHOTO_SIZE.height;
+    return photo;
+  }
+
   /**
    * Creates the card of one kit.
    * @param {object} kit catalog record
@@ -25,29 +35,18 @@
    * @returns {HTMLElement}
    */
   function createCard(kit, categoryName) {
-    const card = document.createElement("article");
-    card.className = "kit-card";
-
-    const photo = document.createElement("img");
-    photo.className = "kit-photo";
-    photo.src = kit.photoUrl;
-    photo.alt = "Фото: " + kit.name;
-    photo.width = PHOTO_SIZE.width;
-    photo.height = PHOTO_SIZE.height;
-
     const body = document.createElement("div");
     body.className = "kit-body";
-
-    const status = statusInfo(kit.status);
-    const badge = textElement("span", "status status-" + kit.status.toLowerCase(), status.label);
-
     body.append(
       textElement("h3", "kit-name", kit.name),
       textElement("p", "kit-meta", categoryName),
       textElement("p", "kit-meta", "Інв. № " + kit.inventoryNumber),
-      badge
+      textElement("span", "status status-" + kit.status.toLowerCase(), statusInfo(kit.status).label)
     );
-    card.append(photo, body);
+
+    const card = document.createElement("article");
+    card.className = "kit-card";
+    card.append(createPhoto(kit), body);
     return card;
   }
 
