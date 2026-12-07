@@ -2,6 +2,9 @@
 (function (LabKit) {
   "use strict";
 
+  // Criterion value that turns a filter off. Empty values from the page mean the same.
+  const ALL = "all";
+
   // Typographic apostrophes and similar characters that users type instead of '.
   const APOSTROPHES = /[’ʼ`´]/g;
 
@@ -25,26 +28,26 @@
   }
 
   function matchesCategory(kit, criteria) {
-    return criteria.category === "all" || kit.categoryId === criteria.category;
+    return criteria.category === ALL || kit.categoryId === criteria.category;
   }
 
   function matchesStatus(kit, criteria) {
-    return criteria.status === "all" || kit.status === criteria.status;
+    return criteria.status === ALL || kit.status === criteria.status;
   }
 
   // A new filter is a new matcher in this list: filterKits itself does not change.
   const MATCHERS = [matchesQuery, matchesCategory, matchesStatus];
 
   /**
-   * Brings criteria to one form: normalized query, "all" instead of empty values.
+   * Brings criteria to one form: normalized query, ALL instead of empty values.
    * @param {{query?: string, category?: string, status?: string}} criteria
    * @returns {{query: string, category: string, status: string}}
    */
   function prepareCriteria(criteria) {
     return {
       query: normalizeText(criteria.query),
-      category: criteria.category || "all",
-      status: criteria.status || "all",
+      category: criteria.category || ALL,
+      status: criteria.status || ALL,
     };
   }
 
