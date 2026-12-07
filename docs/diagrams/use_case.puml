@@ -1,0 +1,52 @@
+@startuml
+' LabKit – діаграма варіантів використання (Use Case)
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageTitleAlignment left
+!pragma layout elk
+
+actor "Користувач" as User
+actor "Студент" as Student
+actor "Адміністратор" as Admin
+actor "Викладач" as Teacher
+actor "Лаборант" as Lab
+actor "Поштовий сервіс" as Mail <<система>>
+
+User <|-- Student
+User <|-- Admin
+User <|-- Teacher
+User <|-- Lab
+
+rectangle "LabKit" {
+  usecase "Увійти в систему" as UC01
+  usecase "Переглянути каталог\nобладнання" as UC02
+  usecase "Забронювати\nкомплект" as UC03
+  usecase "Скасувати чи\nпродовжити\nбронювання" as UC04
+  usecase "Запланувати\nобладнання\nна заняття" as UC05
+  usecase "Видати комплект" as UC06
+  usecase "Прийняти\nповернення" as UC07
+  usecase "Зафіксувати\nнесправність" as UC08
+  usecase "Вести каталог\nобладнання" as UC09
+  usecase "Керувати\nкористувачами" as UC10
+  usecase "Надіслати\nсповіщення" as UC11
+  usecase "Сформувати звіт" as UC12
+}
+
+User --> UC01
+User --> UC02
+Student --> UC03
+Student --> UC04
+Teacher --> UC03
+Teacher --> UC04
+Teacher --> UC05
+Lab --> UC06
+Lab --> UC07
+Lab --> UC09
+Admin --> UC10
+Admin --> UC12
+UC11 --> Mail
+
+UC03 ..> UC11 : <<include>>
+UC05 ..> UC03 : <<include>>
+UC08 ..> UC07 : <<extend>>
+@enduml

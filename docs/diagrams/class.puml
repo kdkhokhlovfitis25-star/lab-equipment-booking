@@ -1,0 +1,100 @@
+@startuml
+' LabKit – діаграма класів (Class)
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+!pragma layout elk
+
+enum Role {
+  STUDENT
+  TEACHER
+  LABORANT
+  ADMIN
+}
+
+enum BookingStatus {
+  BOOKED
+  ISSUED
+  RETURNED
+  CANCELLED
+  OVERDUE
+}
+
+enum KitStatus {
+  AVAILABLE
+  BOOKED
+  ISSUED
+  IN_REPAIR
+  WRITTEN_OFF
+}
+
+class User {
+  -id : number
+  -email : string
+  -passwordHash : string
+  -fullName : string
+  -role : Role
+  -blocked : boolean
+  +login(email : string, password : string) : boolean
+  +changeRole(role : Role) : void
+  +block() : void
+}
+
+class Booking {
+  -id : number
+  -startDate : Date
+  -endDate : Date
+  -status : BookingStatus
+  -createdAt : Date
+  +cancel() : void
+  +extend(newEnd : Date) : void
+  +markIssued() : void
+  +close() : void
+}
+
+class EquipmentKit {
+  -id : number
+  -inventoryNumber : string
+  -name : string
+  -photoUrl : string
+  -qrCode : string
+  -status : KitStatus
+  +isAvailable(start : Date, end : Date) : boolean
+  +generateQrCode() : string
+  +changeStatus(status : KitStatus) : void
+}
+
+class Component {
+  -name : string
+  -quantity : number
+}
+
+class Category {
+  -id : number
+  -name : string
+}
+
+class DefectReport {
+  -id : number
+  -description : string
+  -createdAt : Date
+  +resolve() : void
+}
+
+interface Notifier {
+  +send(recipient : User, subject : string, text : string) : void
+}
+
+class EmailNotifier {
+  -smtpHost : string
+  +send(recipient : User, subject : string, text : string) : void
+}
+
+User "1" -- "0..*" Booking : створює >
+Booking "0..*" -- "1" EquipmentKit : стосується >
+EquipmentKit "1" *-- "1..*" Component : містить >
+Category "0..1" o-- "0..*" EquipmentKit : групує >
+EquipmentKit "1" -- "0..*" DefectReport : має >
+EmailNotifier ..|> Notifier
+Notifier ..> User : надсилає лист >
+@enduml

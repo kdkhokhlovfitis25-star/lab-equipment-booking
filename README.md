@@ -4,8 +4,8 @@ LabKit – вебзастосунок для обліку та бронюван�
 
 ## Структура репозиторію
 
-- `docs/` – проєктна документація: бриф, проєктне бачення, специфікація v0.1, склад команди, специфікація вимог `SRS.docx` (v1.1), план проєкту `project_plan.docx`;
-- `docs/diagrams/` – модель процесу в BPMN 2.0 (`.bpmn`) та її зображення (`.svg`, `.png`);
+- `docs/` – проєктна документація: бриф, проєктне бачення, специфікація v0.1, склад команди, специфікація вимог `SRS.docx` (v1.2), план проєкту `project_plan.docx`;
+- `docs/diagrams/` – модель процесу в BPMN 2.0 (`.bpmn`), UML-діаграми в PlantUML (`.puml`) та їхні зображення (`.svg`, `.png`);
 - `src/` – вихідний код вебзастосунку: головна сторінка, скрипти й стилі;
 - `.github/ISSUE_TEMPLATE/` – шаблон Issue для User Stories;
 - `.gitignore` – файли, які Git не відстежує;
@@ -28,6 +28,22 @@ User Stories ведуться в розділі Issues з мітками `user-s
 - Вихідний файл моделі: [`docs/diagrams/booking-process.bpmn`](docs/diagrams/booking-process.bpmn) (відкривається на [demo.bpmn.io](https://demo.bpmn.io) або в Camunda Desktop Modeler).
 - Зображення: [SVG](docs/diagrams/booking-process.svg), [PNG](docs/diagrams/booking-process.png).
 - Перевірка моделі: `npx bpmnlint docs/diagrams/booking-process.bpmn`.
+
+## Архітектура (Architecture)
+
+Архітектуру описано трьома UML-діаграмами в PlantUML. Код діаграм можна відкрити й змінити на [сервері PlantUML](https://www.plantuml.com/plantuml) або в будь-якому редакторі з підтримкою PlantUML.
+
+| Діаграма | Код | Зображення |
+| --- | --- | --- |
+| Варіанти використання | [`use_case.puml`](docs/diagrams/use_case.puml) | [`use_case.png`](docs/diagrams/use_case.png) |
+| Класи | [`class.puml`](docs/diagrams/class.puml) | [`class.png`](docs/diagrams/class.png) |
+| Послідовність: бронювання комплекту | [`sequence_booking.puml`](docs/diagrams/sequence_booking.puml) | [`sequence_booking.png`](docs/diagrams/sequence_booking.png) |
+
+![Діаграма варіантів використання](docs/diagrams/use_case.png)
+
+![Діаграма класів](docs/diagrams/class.png)
+
+![Діаграма послідовності бронювання комплекту](docs/diagrams/sequence_booking.png)
 
 ## Технології
 

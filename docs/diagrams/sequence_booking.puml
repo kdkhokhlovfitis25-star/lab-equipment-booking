@@ -1,0 +1,64 @@
+@startuml
+' LabKit – діаграма послідовності: бронювання комплекту (Sequence)
+skinparam monochrome true
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 150
+hide footbox
+autonumber
+
+actor "Студент" as S
+participant "Браузер\n(UI)" as UI
+participant "BookingController" as C
+participant "BookingService" as BS
+participant "BookingRepository" as R
+database "SQLite" as DB
+participant "Поштовий\nсервіс" as M
+
+S -> UI : обирає комплект і дати
+UI -> C : POST /api/bookings\n{kitId, startDate, endDate}
+activate C
+C -> C : перевірити\nсесію і роль
+C -> BS : createBooking(userId,\nkitId, start, end)
+activate BS
+BS -> R : findOverlapping(kitId,\nstart, end)
+activate R
+R -> DB : SELECT бронювань\nз перетином дат
+DB --> R : рядки бронювань
+R --> BS : перетини
+deactivate R
+
+alt перетинів немає
+  BS -> R : save(booking)
+  activate R
+  R -> DB : INSERT INTO bookings
+  DB --> R : id бронювання
+  R --> BS : booking
+  deactivate R
+  par
+    BS ->> M : надіслати\nлист-підтвердження
+  else
+    BS -> R : updateKitStatus(\nkitId, BOOKED)
+    activate R
+    R -> DB : UPDATE kits SET status
+    DB --> R : OK
+    R --> BS : OK
+    deactivate R
+  end
+  BS --> C : booking
+  C --> UI : 201 Created {booking}
+  UI --> S : бронювання підтверджено
+else дати перетинаються
+  BS -> R : findNearestFreeDates(\nkitId, start, end)
+  activate R
+  R -> DB : SELECT вільні проміжки
+  DB --> R : проміжки
+  R --> BS : найближчі вільні дати
+  deactivate R
+  BS --> C : BookingConflict(freeDates)
+  C --> UI : 409 Conflict {freeDates}
+  UI --> S : комплект зайнятий,\nпропонує вільні дати
+end
+deactivate BS
+deactivate C
+@enduml
