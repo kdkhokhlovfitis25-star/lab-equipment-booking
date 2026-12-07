@@ -1,37 +1,68 @@
 // Rendering of kit cards (US-001, FR-008).
+// Cards are built with the DOM API: kit data never goes into innerHTML.
 (function (LabKit) {
   "use strict";
 
-  const STATUS_LABELS = {
-    AVAILABLE: "Вільний",
-    BOOKED: "Заброньований",
-    ISSUED: "Виданий",
-    IN_REPAIR: "У ремонті",
-  };
-
-  // Build HTML of one kit card
-  function createCardHtml(kit, categoryName) {
-    return `
-      <li>
-        <article class="kit-card">
-          <img class="kit-photo" src="${kit.photoUrl}" alt="Фото: ${kit.name}" width="160" height="120">
-          <div class="kit-body">
-            <h3 class="kit-name">${kit.name}</h3>
-            <p class="kit-meta">${categoryName}</p>
-            <p class="kit-meta">Інв. № ${kit.inventoryNumber}</p>
-            <span class="status status-${kit.status.toLowerCase()}">${STATUS_LABELS[kit.status]}</span>
-          </div>
-        </article>
-      </li>`;
+  function statusInfo(statusId) {
+    return LabKit.data.statuses.find((s) => s.id === statusId) || { id: statusId, label: statusId };
   }
 
-  // Render all cards into the list
+  function textElement(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    return element;
+  }
+
+  /**
+   * Creates the card of one kit.
+   * @param {object} kit catalog record
+   * @param {string} categoryName category name for the card
+   * @returns {HTMLElement}
+   */
+  function createCard(kit, categoryName) {
+    const card = document.createElement("article");
+    card.className = "kit-card";
+
+    const photo = document.createElement("img");
+    photo.className = "kit-photo";
+    photo.src = kit.photoUrl;
+    photo.alt = "Фото: " + kit.name;
+    photo.width = 160;
+    photo.height = 120;
+
+    const body = document.createElement("div");
+    body.className = "kit-body";
+
+    const status = statusInfo(kit.status);
+    const badge = textElement("span", "status status-" + kit.status.toLowerCase(), status.label);
+
+    body.append(
+      textElement("h3", "kit-name", kit.name),
+      textElement("p", "kit-meta", categoryName),
+      textElement("p", "kit-meta", "Інв. № " + kit.inventoryNumber),
+      badge
+    );
+    card.append(photo, body);
+    return card;
+  }
+
+  /**
+   * Replaces the content of the list with cards of the given kits.
+   * @param {HTMLElement} container list element
+   * @param {Array<object>} kits kits to show
+   * @param {Object<string, string>} categoryNames category id to name
+   */
   function renderKits(container, kits, categoryNames) {
-    container.innerHTML = kits
-      .map((kit) => createCardHtml(kit, categoryNames[kit.categoryId]))
-      .join("");
+    const items = kits.map((kit) => {
+      const li = document.createElement("li");
+      li.append(createCard(kit, categoryNames[kit.categoryId] || ""));
+      return li;
+    });
+    container.replaceChildren(...items);
   }
 
   LabKit.catalog = LabKit.catalog || {};
+  LabKit.catalog.createCard = createCard;
   LabKit.catalog.renderKits = renderKits;
 })(window.LabKit = window.LabKit || {});
