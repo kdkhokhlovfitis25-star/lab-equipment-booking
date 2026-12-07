@@ -3,6 +3,10 @@
 (function (LabKit) {
   "use strict";
 
+  // Width and height attributes reserve room for the 4:3 photo before it loads;
+  // CSS then stretches the photo to the card width.
+  const PHOTO_SIZE = { width: 160, height: 120 };
+
   function statusInfo(statusId) {
     return LabKit.data.statuses.find((s) => s.id === statusId) || { id: statusId, label: statusId };
   }
@@ -28,8 +32,8 @@
     photo.className = "kit-photo";
     photo.src = kit.photoUrl;
     photo.alt = "Фото: " + kit.name;
-    photo.width = 160;
-    photo.height = 120;
+    photo.width = PHOTO_SIZE.width;
+    photo.height = PHOTO_SIZE.height;
 
     const body = document.createElement("div");
     body.className = "kit-body";
